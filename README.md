@@ -145,19 +145,3 @@ In production the server refuses to start if HTTPS cookie settings, an HTTPS fro
 All browser write requests must include the expected custom request header and an `Origin` matching `CLIENT_URL`; production requires an exact match. This is the application's CSRF defense. Keep CORS restricted to the configured frontend origin. API integrations that write data must use the trusted frontend flow or implement an explicitly reviewed server-to-server authentication method; do not weaken the origin check to make public cross-origin requests work.
 
 Use the hosting provider's TLS, DNS, and certificate-renewal controls, then verify HTTPS on the frontend and API health endpoint, authentication cookies, browser console, and cross-origin API calls before accepting real applications. `server/src/db.js` also verifies the database TLS certificate in production; configure the provider's trusted CA as required rather than disabling verification.
-
-## Important production notes
-
-- Deploy frontend and API separately if desired (for example Vercel/Netlify and Render), and provision a managed PostgreSQL database.
-- This starter stores contact messages in the database; it does not email notifications yet. Add a trusted email provider before relying on it for operational communications.
-- Use real, licensed/consented photographs. The included sample illustrations are local placeholders and require no internet access.
-- Do not accept donations until you have selected a legitimate payment provider and a transparent process for handling funds.
-- Before public launch, add tests, privacy/terms pages, backups, monitoring, and a review of security settings.
-
-## Code Blossom submission checklist
-- [ ] Push source code to GitHub; never commit `.env` files.
-- [ ] Deploy frontend, backend, and PostgreSQL; set environment variables in hosting dashboards.
-- [ ] Test signup, login, logout, public blog, admin post/opportunity management, training enrollment and dashboard counts, contact form, mobile navigation, and carousel.
-- [ ] Add the live demo URL to this README.
-- [ ] Record a 5–10 minute walkthrough showing the user journey and explaining the frontend, API, database schema, and CRUD.
-- [ ] Ask your mentor about the payment amount as directed by the curriculum.
