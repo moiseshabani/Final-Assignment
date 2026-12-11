@@ -41,7 +41,7 @@ Install a current Node.js LTS release and PostgreSQL. Create a database named `s
 ```bash
 cd server
 npm install
-cp .env.example .env
+cp .env
 ```
 
 
