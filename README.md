@@ -2,7 +2,7 @@
 
 A responsive React website for a family initiative that shares carpentry, phone/computer repair, and sandal-making skills with refugees and host communities. Includes a rotating hero carousel, content pages, a blog, contact form, signup/login/logout, admin-only blog CRUD, Express API, and PostgreSQL.
 
-> Replace the sample organization name, contact information, and stock images with your real details before launch. Publish only verified impact figures and photographs shared with informed consent.
+
 
 ## Tech stack
 - Frontend: React, Vite, React Bootstrap, React Router
@@ -44,7 +44,7 @@ npm install
 cp .env.example .env
 ```
 
-Edit `server/.env` and set `DATABASE_URL`, `JWT_SECRET` (a long random secret of at least 32 characters), `CLIENT_URL=http://localhost:5173`, and `COOKIE_SECURE=false` for local development.
+
 
 Initialize the tables and start the API:
 
@@ -67,12 +67,7 @@ npm run dev
 Open http://127.0.0.1:5173. Vite binds to the IPv4 loopback address so it matches this URL.
 During local development, Vite proxies `/api` requests to the Express server at `http://localhost:5000`. Leave `VITE_API_URL` unset locally unless you intentionally want to call another API host. Keep both the backend and frontend running in separate terminals. The default local `CLIENT_URL` is `http://localhost:5173`; development accepts loopback aliases and Vite's fallback ports 5174–5192. Production continues to require the exact configured origin.
 
-## Customize menu pages and images
 
-- Edit the page titles, descriptions, and example copy in `src/data/pageContent.js`.
-- The homepage carousel, information-page illustrations, and galleries use local images in `public/images/`, so they do not depend on an internet connection. Each non-program page has its own simple illustration in `public/images/pages/`. Program galleries are kept separate by program: carpentry uses `public/images/capentry/`, phone and computer repair uses `public/images/electronics/`, and sandal making uses `public/images/sandals/`. Update the matching paths and captions in `src/data/pageContent.js` when replacing or adding images.
-- To add another information page, add an entry to the `contentPages` array in `src/data/pageContent.js`. Include a unique `path`, `title`, `description`, `paragraphs`, and an `images` array with at least three `{ src, alt, caption }` items. Then add its link to the appropriate dropdown in `src/components/navmenu.jsx`.
-- Replace `public/images/logo-example.svg` with your own logo image, keeping that filename, or update the image `src` in `src/components/navmenu.jsx`. The logo is sized to fit the navigation bar.
 
 ## 4. Make your account an administrator
 1. Sign up through the website.
@@ -129,7 +124,7 @@ For code walkthroughs: trace a component event handler to its service function, 
 ## Secure HTTPS deployment preparation
 
 This repository does not provision TLS certificates or change a hosting account. Enable HTTPS at the chosen hosting provider or reverse proxy for both the public site and API, and configure HTTP-to-HTTPS redirection there. Do not deploy to or modify the live VPS as part of local development.
-The Express application does not itself redirect incoming HTTP requests; the hosting edge must enforce HTTPS for the site and API. See [DEPLOYMENT_HANDOFF.md](./DEPLOYMENT_HANDOFF.md) for a project-specific deployment brief.
+The Express application does not itself redirect incoming HTTP requests; the hosting edge must enforce HTTPS for the site and API. 
 
 Set deployment variables through the hosting provider's secret/environment settings, never in source control:
 
