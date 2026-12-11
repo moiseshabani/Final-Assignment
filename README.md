@@ -60,7 +60,7 @@ Open a second terminal from the project root:
 
 ```bash
 npm install
-cp .env.example .env
+cp .env
 npm run dev
 ```
 
